@@ -1,6 +1,6 @@
 # Local-only testing and portfolio verification
 
-This repository's validation does **not** require GitHub Actions, a billing method, a Google account, `clasp`, or email access.
+These checks run locally using Google service mocks; no Google account, `clasp`, or email access is needed.
 
 ## Requirements
 
