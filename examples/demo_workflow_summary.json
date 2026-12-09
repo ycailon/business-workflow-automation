@@ -1,0 +1,90 @@
+{
+  "classification": "synthetic_offline_demonstration",
+  "as_of": "2026-10-08T13:00:00.000Z",
+  "total_requests": 6,
+  "open_requests": 4,
+  "completed": 1,
+  "overdue": 2,
+  "due_soon": 1,
+  "invalid_sla_or_status": 0,
+  "workflow_status_counts": {
+    "Cancelled": 1,
+    "Completed": 1,
+    "New": 3,
+    "Waiting": 1
+  },
+  "sla_status_counts": {
+    "Cancelled": 1,
+    "Completed": 1,
+    "Due Soon": 1,
+    "On Track": 1,
+    "Overdue": 2
+  },
+  "priority_counts": {
+    "High": 3,
+    "Low": 1,
+    "Normal": 1,
+    "Urgent": 1
+  },
+  "owner_assignment_counts": {
+    "finance@example.com": 4,
+    "operations@example.com": 2
+  },
+  "email_notifications_sent": 0,
+  "rows": [
+    {
+      "request_id": "REQ-20261006-0001",
+      "request_type": "Finance",
+      "priority": "High",
+      "owner": "finance@example.com",
+      "workflow_status": "New",
+      "due_at": "2026-10-07T00:00:00.000Z",
+      "sla_status": "Overdue"
+    },
+    {
+      "request_id": "REQ-20261008-0001",
+      "request_type": "Operations",
+      "priority": "Normal",
+      "owner": "operations@example.com",
+      "workflow_status": "New",
+      "due_at": "2026-10-10T09:00:00.000Z",
+      "sla_status": "On Track"
+    },
+    {
+      "request_id": "REQ-20261008-0002",
+      "request_type": "Finance",
+      "priority": "Urgent",
+      "owner": "finance@example.com",
+      "workflow_status": "New",
+      "due_at": "2026-10-08T16:00:00.000Z",
+      "sla_status": "Due Soon"
+    },
+    {
+      "request_id": "REQ-20261007-0001",
+      "request_type": "Operations",
+      "priority": "High",
+      "owner": "operations@example.com",
+      "workflow_status": "Completed",
+      "due_at": "2026-10-08T01:00:00.000Z",
+      "sla_status": "Completed"
+    },
+    {
+      "request_id": "REQ-20261007-0002",
+      "request_type": "Finance",
+      "priority": "Low",
+      "owner": "finance@example.com",
+      "workflow_status": "Cancelled",
+      "due_at": "2026-10-10T02:00:00.000Z",
+      "sla_status": "Cancelled"
+    },
+    {
+      "request_id": "REQ-20261007-0003",
+      "request_type": "Finance",
+      "priority": "High",
+      "owner": "finance@example.com",
+      "workflow_status": "Waiting",
+      "due_at": "2026-10-08T01:00:30.000Z",
+      "sla_status": "Overdue"
+    }
+  ]
+}

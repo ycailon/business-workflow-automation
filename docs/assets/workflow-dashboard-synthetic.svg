@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="1000" height="500" role="img" aria-label="Request workflow dashboard">
+<title>Request workflow dashboard</title><desc>Six simulated requests with routing and SLA checks.</desc>
+<rect width="1000" height="500" rx="20" fill="#0d1928"/>
+<text x="44" y="58" fill="#f5f8ff" font-family="Arial,sans-serif" font-size="30" font-weight="700">Request workflow dashboard</text>
+<text x="44" y="89" fill="#afc3ce" font-family="Arial,sans-serif" font-size="17">Synthetic local demonstration · Not a Google Sheets screenshot</text>
+<rect x="44" y="123" width="218" height="122" rx="14" fill="#152738"/>
+<text x="60" y="160" fill="#afc3ce" font-family="Arial,sans-serif" font-size="15">TOTAL REQUESTS</text>
+<text x="60" y="219" fill="#f5f8ff" font-family="Arial,sans-serif" font-size="52" font-weight="700">6</text>
+<rect x="282" y="123" width="218" height="122" rx="14" fill="#152738"/>
+<text x="298" y="160" fill="#afc3ce" font-family="Arial,sans-serif" font-size="15">OPEN</text>
+<text x="298" y="219" fill="#8fc0fa" font-family="Arial,sans-serif" font-size="52" font-weight="700">4</text>
+<rect x="520" y="123" width="218" height="122" rx="14" fill="#152738"/>
+<text x="536" y="160" fill="#afc3ce" font-family="Arial,sans-serif" font-size="15">COMPLETED</text>
+<text x="536" y="219" fill="#66e8be" font-family="Arial,sans-serif" font-size="52" font-weight="700">1</text>
+<rect x="758" y="123" width="218" height="122" rx="14" fill="#152738"/>
+<text x="774" y="160" fill="#afc3ce" font-family="Arial,sans-serif" font-size="15">OVERDUE</text>
+<text x="774" y="219" fill="#f19a9a" font-family="Arial,sans-serif" font-size="52" font-weight="700">2</text>
+<text x="44" y="294" fill="#f5f8ff" font-family="Arial,sans-serif" font-size="20" font-weight="700">Workflow status distribution</text>
+<rect x="44" y="317" width="455" height="38" fill="#8fc0fa"/>
+<rect x="499" y="317" width="151.66666666666666" height="38" fill="#f5c778"/>
+<rect x="650.6666666666666" y="317" width="151.66666666666666" height="38" fill="#66e8be"/>
+<rect x="802.3333333333333" y="317" width="151.66666666666666" height="38" fill="#f19a9a"/>
+<rect x="44" y="394" width="11" height="11" rx="2" fill="#8fc0fa"/>
+<text x="60" y="406" fill="#afc3ce" font-family="Arial,sans-serif" font-size="16">New: 3</text>
+<rect x="229" y="394" width="11" height="11" rx="2" fill="#afc3ce"/>
+<text x="245" y="406" fill="#afc3ce" font-family="Arial,sans-serif" font-size="16">In Progress: 0</text>
+<rect x="414" y="394" width="11" height="11" rx="2" fill="#f5c778"/>
+<text x="430" y="406" fill="#afc3ce" font-family="Arial,sans-serif" font-size="16">Waiting: 1</text>
+<rect x="599" y="394" width="11" height="11" rx="2" fill="#66e8be"/>
+<text x="615" y="406" fill="#afc3ce" font-family="Arial,sans-serif" font-size="16">Completed: 1</text>
+<rect x="784" y="394" width="11" height="11" rx="2" fill="#f19a9a"/>
+<text x="800" y="406" fill="#afc3ce" font-family="Arial,sans-serif" font-size="16">Cancelled: 1</text>
+<text x="44" y="476" font-family="Arial,sans-serif" font-size="14" fill="#afc3ce">Verified from deterministic Apps Script business rules · No real client records</text>
+</svg>

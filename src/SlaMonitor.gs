@@ -14,7 +14,7 @@ function checkSlaStatuses() {
       if (status === 'Overdue') overdue.push(row);
     });
     sheet.getRange(2, WORKFLOW.slaStatusColumn, slaValues.length, 1).setValues(slaValues);
-    if (settings.notificationsEnabled) sendOverdueDigest_(overdue);
+    if (settings.notificationsEnabled) sendOverdueDigest_(overdue, now, settings.overdueDigestIntervalHours);
     refreshDashboard();
   } catch (error) {
     logError_('checkSlaStatuses', error);
