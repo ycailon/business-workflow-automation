@@ -8,3 +8,4 @@ OWNER,Operations,operations@example.com
 OWNER,DEFAULT,admin@example.com
 SETTING,notifications_enabled,false
 SETTING,due_soon_hours,4
+SETTING,overdue_digest_interval_hours,24

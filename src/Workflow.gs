@@ -7,7 +7,7 @@ function nextRequestId_(timestamp) {
     const propertyKey = 'request_sequence_' + date;
     const next = Number(properties.getProperty(propertyKey) || '0') + 1;
     properties.setProperty(propertyKey, String(next));
-    return makeRequestId(timestamp, next);
+    return makeRequestId(timestamp, next, date);
   } finally {
     lock.releaseLock();
   }
@@ -51,28 +51,83 @@ function handleFormSubmit(e) {
   }
 }
 
+// Reconstruct the last *accepted* status from the append-only audit sheet.
+// This is needed for bulk edits, whose Apps Script events contain no oldValue.
+function latestAuditedStatuses_() {
+  const sheet = SpreadsheetApp.getActive().getSheetByName(WORKFLOW.sheets.audit);
+  const known = {};
+  if (!sheet || sheet.getLastRow() < 2) return known;
+  const values = sheet.getRange(2, 1, sheet.getLastRow() - 1, WORKFLOW.auditHeaders.length).getValues();
+  values.forEach(function(row) {
+    if (row[2] !== 'request_created' && row[2] !== 'status_changed') return;
+    const value = parseStatus(row[4]);
+    if (row[1] && value) known[String(row[1])] = value;
+  });
+  return known;
+}
+
 function handleRequestEdit(e) {
   try {
     if (!e || !e.range) return;
-    const sheet = e.range.getSheet();
-    if (sheet.getName() !== WORKFLOW.sheets.requests || e.range.getRow() === 1) return;
-    const row = e.range.getRow();
-    const column = e.range.getColumn();
-    const requestId = sheet.getRange(row, 1).getValue();
-    if (column === WORKFLOW.statusColumn) {
-      const oldStatus = e.oldValue || 'New';
-      const newStatus = e.value || 'New';
-      if (!isValidStatusTransition(oldStatus, newStatus)) {
-        sheet.getRange(row, column).setValue(oldStatus);
-        SpreadsheetApp.getActive().toast('Invalid status transition: ' + oldStatus + ' -> ' + newStatus);
+    const range = e.range;
+    const sheet = range.getSheet();
+    if (sheet.getName() !== WORKFLOW.sheets.requests) return;
+
+    const firstRow = Math.max(2, range.getRow());
+    const lastRow = range.getRow() + range.getNumRows() - 1;
+    if (lastRow < firstRow) return;
+    const lastColumn = range.getColumn() + range.getNumColumns() - 1;
+    const statusTouched = range.getColumn() <= WORKFLOW.statusColumn &&
+      lastColumn >= WORKFLOW.statusColumn;
+
+    if (statusTouched) {
+      const audited = latestAuditedStatuses_();
+      const multiCell = range.getNumRows() !== 1 || range.getNumColumns() !== 1;
+      if (multiCell) {
+        // Never authorize bulk changes without a per-row oldValue. Restore audited
+        // values; missing audit history is explicitly flagged for manual recovery.
+        const missing = [];
+        for (let row = firstRow; row <= lastRow; row++) {
+          const requestId = sheet.getRange(row, 1).getValue();
+          const previous = audited[String(requestId)];
+          if (previous) sheet.getRange(row, WORKFLOW.statusColumn).setValue(previous);
+          else missing.push(String(requestId || 'row ' + row));
+        }
+        if (missing.length) {
+          throw new Error('Bulk status edit could not be fully restored: missing audit history for ' + missing.join(', '));
+        }
+        SpreadsheetApp.getActive().toast('Bulk status edits are blocked; previous audited statuses restored.');
+        refreshDashboard();
         return;
       }
-      if (normalizeStatus(newStatus) === 'Completed') sheet.getRange(row, WORKFLOW.completedAtColumn).setValue(new Date());
-      appendAudit_(requestId, 'status_changed', oldStatus, newStatus, Session.getActiveUser().getEmail());
+
+      const requestId = sheet.getRange(firstRow, 1).getValue();
+      const previous = audited[String(requestId)] || parseStatus(e.oldValue);
+      const updated = parseStatus(e.value);
+      if (!previous) {
+        throw new Error('Status edit blocked: no reliable prior status for request ' + requestId + '. Restore from audit or backup.');
+      }
+      if (!updated || !isValidStatusTransition(previous, updated)) {
+        sheet.getRange(firstRow, WORKFLOW.statusColumn).setValue(previous);
+        SpreadsheetApp.getActive().toast('Invalid status transition: ' + previous + ' -> ' + e.value);
+        return;
+      }
+      // Standardize any accepted case/spacing variation before recording it.
+      sheet.getRange(firstRow, WORKFLOW.statusColumn).setValue(updated);
+      if (updated === previous) return;
+      if (updated === 'Completed') {
+        sheet.getRange(firstRow, WORKFLOW.completedAtColumn).setValue(new Date());
+      }
+      appendAudit_(requestId, 'status_changed', previous, updated,
+        Session.getActiveUser().getEmail() || 'system');
     }
-    sheet.getRange(row, WORKFLOW.lastUpdatedColumn).setValue(new Date());
+    // Edit triggers also support multi-row edits that do not touch Status.
+    const stamp = new Date();
+    sheet.getRange(firstRow, WORKFLOW.lastUpdatedColumn, lastRow - firstRow + 1, 1)
+      .setValues(Array.from({length: lastRow - firstRow + 1}, function() { return [stamp]; }));
     refreshDashboard();
   } catch (error) {
     logError_('handleRequestEdit', error);
+    SpreadsheetApp.getActive().toast('Workflow edit needs review; see Errors and Audit_Log.');
   }
 }
