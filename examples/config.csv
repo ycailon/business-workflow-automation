@@ -1,13 +1,11 @@
-<PARSED TEXT FOR SHEET: 1 / 1 TABS
-TAB NAME: examples__config.csv>
-index,type,key,value
-0,SLA,Low,72
-1,SLA,Normal,48
-2,SLA,High,24
-3,SLA,Urgent,8
-4,OWNER,Finance,finance@example.com
-5,OWNER,Operations,operations@example.com
-6,OWNER,DEFAULT,admin@example.com
-7,SETTING,notifications_enabled,false
-8,SETTING,due_soon_hours,4
-9,SETTING,overdue_digest_interval_hours,24
+type,key,value
+SLA,Low,72
+SLA,Normal,48
+SLA,High,24
+SLA,Urgent,8
+OWNER,Finance,finance@example.com
+OWNER,Operations,operations@example.com
+OWNER,DEFAULT,admin@example.com
+SETTING,notifications_enabled,false
+SETTING,due_soon_hours,4
+SETTING,overdue_digest_interval_hours,24
